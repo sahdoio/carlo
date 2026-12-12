@@ -1,0 +1,9 @@
+pnpm-lock.yaml
+.next
+dist
+coverage
+.turbo
+apps/api/src/shared/infra/prisma/generated
+apps/api/prisma/migrations
+.idea
+.claude/launch.json

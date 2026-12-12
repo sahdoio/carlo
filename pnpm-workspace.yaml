@@ -1,0 +1,15 @@
+packages:
+  - apps/*
+  - packages/*
+
+# Versões únicas para o repo inteiro. Use "catalog:" no package.json dos workspaces.
+catalog:
+  typescript: ~6.0.3
+  zod: ^4.6.7
+
+# Pacotes com script de build nativo (copiado do scaffold do Next).
+allowBuilds:
+  '@prisma/engines': true
+  prisma: true
+  sharp: false
+  unrs-resolver: false

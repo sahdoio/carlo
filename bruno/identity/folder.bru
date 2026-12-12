@@ -1,0 +1,14 @@
+meta {
+  name: Identity
+  seq: 2
+}
+
+docs {
+  BE-03. Run in order: sign up → current session → sign out → current session (signed out) →
+  sign in → sign in (wrong password) → sign up (bearer). "Sign up" picks a fresh email each run and
+  saves it in the `email` runtime variable, which the other requests reuse. Bruno keeps the
+  `carlo_session` cookie between requests.
+
+  Rate limits (in memory; restarting the API resets them): sign-up 5 per 10 min, sign-in 10 per
+  minute, per client address.
+}

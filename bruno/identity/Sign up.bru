@@ -1,0 +1,36 @@
+meta {
+  name: Sign up
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/api/users
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "name": "Ana",
+    "email": "{{email}}",
+    "password": "{{password}}",
+    "passwordConfirmation": "{{password}}"
+  }
+}
+
+script:pre-request {
+  bru.setVar("email", `ana+${Date.now()}@email.com`);
+}
+
+docs {
+  201 `{ user }` and the HttpOnly `carlo_session` cookie. 409 `identity.email_taken`,
+  422 `validation.failed` with `fields`, 415, 429.
+}
+
+tests {
+  test("201 with the user", function () {
+    expect(res.status).to.equal(201);
+    expect(res.body.user.email).to.equal(bru.getVar("email"));
+  });
+}

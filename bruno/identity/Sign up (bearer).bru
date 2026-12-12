@@ -1,0 +1,36 @@
+meta {
+  name: Sign up (bearer)
+  type: http
+  seq: 7
+}
+
+post {
+  url: {{baseUrl}}/api/users
+  body: json
+  auth: none
+}
+
+headers {
+  x-session-transport: bearer
+}
+
+body:json {
+  {
+    "name": "Bruno",
+    "email": "bruno+{{$timestamp}}@email.com",
+    "password": "{{password}}",
+    "passwordConfirmation": "{{password}}"
+  }
+}
+
+docs {
+  The mobile transport: no cookie; the token comes in `session.token` and goes back as
+  `Authorization: Bearer <token>`.
+}
+
+tests {
+  test("201 with the session token in the body", function () {
+    expect(res.status).to.equal(201);
+    expect(res.body.session.token).to.be.a("string");
+  });
+}
