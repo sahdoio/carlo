@@ -1,0 +1,14 @@
+@import 'tailwindcss';
+@import '@carlo/design-tokens/theme.css';
+
+@layer base {
+  body {
+    @apply bg-background font-body text-ink antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-heading;
+  }
+}

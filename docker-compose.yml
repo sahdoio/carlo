@@ -1,0 +1,44 @@
+# Local infrastructure only. The API and the web app run on the host with hot reload; these
+# containers hold what is painful to install: PostgreSQL and Redis. S3-compatible storage
+# arrives with attachments (BE-10): the public MinIO image is no longer published.
+# Values come from .env (copied from .env.example by `make env`).
+name: carlo
+
+services:
+  postgres:
+    image: postgres:18-alpine
+    container_name: carlo-postgres
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-carlo}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-carlo}
+      POSTGRES_DB: ${POSTGRES_DB:-carlo}
+    ports:
+      - '${POSTGRES_PORT:-5435}:5432'
+    volumes:
+      - postgres-data:/var/lib/postgresql
+      - ./docker/postgres/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}']
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  redis:
+    image: redis:8-alpine
+    container_name: carlo-redis
+    command: ['redis-server', '--appendonly', 'yes']
+    ports:
+      - '${REDIS_PORT:-6382}:6379'
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ['CMD', 'redis-cli', 'ping']
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+volumes:
+  postgres-data:
+    name: carlo-postgres-data
+  redis-data:
+    name: carlo-redis-data

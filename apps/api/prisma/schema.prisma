@@ -1,0 +1,38 @@
+// One schema for every module. Tables are named after their module (identity: users, sessions).
+// Every domain table carries user_id: queries filter by the authenticated user.
+// Money columns are BIGINT cents plus a currency; never floats.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/shared/infra/prisma/generated"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// identity ------------------------------------------------------------------------------------
+
+model User {
+  id           String    @id @default(uuid(7)) @db.Uuid
+  name         String
+  email        String    @unique
+  passwordHash String    @map("password_hash")
+  createdAt    DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+  sessions     Session[]
+
+  @@map("users")
+}
+
+// The client keeps the token; the database keeps only its SHA-256 digest.
+model Session {
+  id          String   @id @default(uuid(7)) @db.Uuid
+  userId      String   @map("user_id") @db.Uuid
+  tokenDigest Bytes    @unique @map("token_digest")
+  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  expiresAt   DateTime @map("expires_at") @db.Timestamptz(3)
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("sessions")
+}

@@ -1,0 +1,26 @@
+/*
+ * Carlo design tokens for Tailwind v4 (mirrors tokens.ts). Apps use the classes these generate
+ * (bg-primary, text-ink, rounded-card, font-heading) and never a raw value.
+ * The font variables come from next/font in the app's root layout.
+ */
+@theme {
+  --color-primary: #0866f5;
+  --color-accent: #ff641c;
+  --color-warning: #ffbc32;
+  --color-background: #f4f8fc;
+  --color-surface: #ffffff;
+  --color-ink: #0b1b3b;
+  --color-ink-muted: #52607a;
+  --color-line: #d9e2ee;
+  --color-success: #16c55e;
+  --color-danger: #c62828;
+
+  --font-heading: var(--font-plus-jakarta-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-body: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  --radius-control: 0.75rem;
+  --radius-card: 1.25rem;
+  --radius-pill: 9999px;
+
+  --shadow-card: 0 8px 24px -12px rgb(11 27 59 / 0.18);
+}
